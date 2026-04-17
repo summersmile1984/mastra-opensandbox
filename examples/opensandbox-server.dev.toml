@@ -1,0 +1,37 @@
+[server]
+host = "127.0.0.1"
+port = 8080
+max_sandbox_timeout_seconds = 86400
+
+[log]
+level = "INFO"
+file_enabled = false
+
+[renew_intent]
+enabled = false
+min_interval_seconds = 60
+redis.enabled = false
+redis.queue_key = "opensandbox:renew:intent"
+redis.consumer_concurrency = 8
+
+[runtime]
+type = "docker"
+execd_image = "opensandbox/execd:v1.0.10"
+
+[egress]
+image = "opensandbox/egress:v1.0.6"
+mode = "dns"
+
+[storage]
+allowed_host_paths = []
+
+[docker]
+network_mode = "bridge"
+drop_capabilities = ["AUDIT_WRITE", "MKNOD", "NET_ADMIN", "NET_RAW", "SYS_ADMIN", "SYS_MODULE", "SYS_PTRACE", "SYS_TIME", "SYS_TTY_CONFIG"]
+no_new_privileges = true
+pids_limit = 4096
+apparmor_profile = ""
+seccomp_profile = ""
+
+[ingress]
+mode = "direct"
