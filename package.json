@@ -28,6 +28,14 @@
     "workspace",
     "agent"
   ],
+  "homepage": "https://github.com/summersmile1984/mastra-opensandbox#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/summersmile1984/mastra-opensandbox.git"
+  },
+  "bugs": {
+    "url": "https://github.com/summersmile1984/mastra-opensandbox/issues"
+  },
   "engines": {
     "node": ">=20.0.0"
   },
